@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.local
+storage/
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+.DS_Store
+.wrangler/
+apps/worker/wrangler.toml

@@ -1,0 +1,23 @@
+{
+  "name": "meshforge-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev:server": "node apps/server/src/index.mjs",
+    "dev:worker": "node apps/gpu-worker/src/index.mjs",
+    "dev:web": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "build:web": "pnpm --filter web build",
+    "typecheck:worker": "pnpm --filter cf-worker typecheck",
+    "start:server": "node apps/server/src/index.mjs",
+    "start:worker": "node apps/gpu-worker/src/index.mjs",
+    "test": "node --test tests/e2e-suite.mjs",
+    "test:e2e": "node --test tests/e2e-suite.mjs",
+    "demo:assets": "node scripts/create-synthetic-demo.mjs"
+  },
+  "license": "MIT"
+}

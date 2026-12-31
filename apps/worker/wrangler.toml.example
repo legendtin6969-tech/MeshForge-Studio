@@ -1,0 +1,53 @@
+# Cloudflare Worker + D1 configuration TEMPLATE
+# DO NOT overwrite your live Worker until you have reviewed docs/DEPLOYMENT.md
+# and confirmed D1 database creation + secrets.
+
+# Choose a globally-unique Worker name for your account.
+name = "meshforge-studio"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+# Static frontend built from apps/web/dist (served free via Workers Static Assets)
+[assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Free-tier D1 SQLite database (500MB/db, 5M reads/day, 100k writes/day — NO paid subscription needed)
+# Create with: npx wrangler d1 create meshforge-db
+[[d1_databases]]
+binding = "DB"
+database_name = "meshforge-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Storage option A (FREE — Zero R2 subscription required):
+# Point to an authenticated private relay endpoint on your existing Singapore cloud server.
+[vars]
+FREE_QUOTA_INITIAL = "3"
+MAX_UPLOAD_BYTES = "10485760"
+MAX_QUEUE_DEPTH = "10"
+JOB_TIMEOUT_SECONDS = "420"
+DOWNLOAD_TOKEN_TTL_SECONDS = "120"
+SINGLE_UNLOCK_USD = "1.99"
+CREDIT_PACK_5_USD = "6.99"
+SINGLE_UNLOCK_TEST_ETH = "0.001"
+CREDIT_PACK_5_TEST_ETH = "0.003"
+PAYMENT_MODE = "testnet_sim"
+TESTNET_SINK_ADDRESS = "0x000000000000000000000000000000000000dEaD"
+# RELAY_STORAGE_URL = "https://relay.example.com"
+
+# Storage option B (OPTIONAL — Requires activating R2; free tier includes 10GB/month, $0 egress):
+# [[r2_buckets]]
+# binding = "ARTIFACTS_R2"
+# bucket_name = "meshforge-private-artifacts"
+
+# Trusted edge-proxy hostnames (comma-separated), only when fronting the Worker
+# with your own reverse proxy that sets X-Forwarded-Host / X-Edge-Proxy-Secret:
+# ALLOWED_PROXY_HOSTS = "studio.example.com"
+
+# Set secrets via CLI (NEVER commit real values):
+#   npx wrangler secret put SESSION_SECRET
+#   npx wrangler secret put DOWNLOAD_TOKEN_SECRET
+#   npx wrangler secret put WORKER_SECRET
+#   npx wrangler secret put ADMIN_TOKEN
+#   npx wrangler secret put RELAY_STORAGE_SECRET

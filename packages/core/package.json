@@ -1,0 +1,13 @@
+{
+  "name": "@meshforge/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./config": "./src/config.mjs",
+    "./glb-utils": "./src/glb-utils.mjs",
+    "./security": "./src/security.mjs",
+    "./payments": "./src/payments.mjs"
+  },
+  "license": "MIT"
+}
